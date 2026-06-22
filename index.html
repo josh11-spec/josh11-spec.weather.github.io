@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aloft â€” Weather</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="dot"></span>Aloft</div>
+  <div class="search-wrap">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" placeholder="Search city or placeâ€¦" autocomplete="off" aria-label="Search for a city">
+    </div>
+    <div class="suggest" id="suggest"></div>
+  </div>
+  <button class="locate-btn" id="locateBtn" title="Use my location" aria-label="Use my current location">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+  </button>
+  <div class="units-toggle" role="group" aria-label="Temperature units">
+    <button id="unitC" class="active">Â°C</button>
+    <button id="unitF">Â°F</button>
+  </div>
+</div>
+
+<div class="hero">
+  <canvas id="skyCanvas"></canvas>
+  <div class="hero-fade"></div>
+  <div class="hero-content">
+    <div class="place-line">
+      <span class="place-name" id="placeName">Locatingâ€¦</span>
+      <span id="placeCoord"></span>
+    </div>
+    <div class="temp-row">
+      <div class="temp-big" id="tempBig">--<span class="unit">Â°</span></div>
+      <div class="temp-meta">
+        <div class="condition" id="condition">â€”</div>
+        <div class="feels-like" id="feelsLike">Feels like â€”</div>
+        <div class="hi-lo"><span>H <b id="hiToday">--Â°</b></span><span>L <b id="loToday">--Â°</b></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="status-line" id="statusLine">Requesting your locationâ€¦</div>
+
+<main>
+  <section aria-labelledby="hourlyTitle">
+    <div class="section-head">
+      <div class="section-title" id="hourlyTitle">Next 24 hours</div>
+      <div class="section-note">Local time</div>
+    </div>
+    <div class="hourly-strip" id="hourlyStrip"></div>
+  </section>
+
+  <section aria-labelledby="dailyTitle">
+    <div class="section-head">
+      <div class="section-title" id="dailyTitle">7-day forecast</div>
+      <div class="section-note" id="rangeNote"></div>
+    </div>
+    <div class="day-list" id="dayList"></div>
+  </section>
+
+  <section aria-labelledby="detailsTitle">
+    <div class="section-head">
+      <div class="section-title" id="detailsTitle">Conditions</div>
+      <div class="section-note" id="updatedNote"></div>
+    </div>
+    <div class="details-grid" id="detailsGrid"></div>
+  </section>
+</main>
+
+<footer>
+  Data via <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> Â· No API key, no tracking.
+</footer>
+
+<script src="atlas.js"></script>
+</body>
+</html>
